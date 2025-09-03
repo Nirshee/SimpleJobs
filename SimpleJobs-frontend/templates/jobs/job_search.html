@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Jobs - Job Search Portal{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h1 class="text-center mb-4">
+            <i class="fas fa-search text-primary me-2"></i>Search Jobs
+        </h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="search_term" class="form-label">Keywords</label>
+                            <input type="text" class="form-control" id="search_term" name="search_term" 
+                                   placeholder="e.g., Python Developer, Data Scientist">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" name="location" 
+                                   placeholder="e.g., India, Mumbai">
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="company_name" class="form-label">Company</label>
+                            <input type="text" class="form-control" id="company_name" name="company_name" 
+                                   placeholder="e.g., Google, Microsoft">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="job_types" class="form-label">Job Type</label>
+                            <input type="text" class="form-control" id="job_types" name="job_types" 
+                                   placeholder="e.g., Full-time, Contract">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="remote" name="remote">
+                            <label class="form-check-label" for="remote">
+                                <i class="fas fa-home me-1"></i>Remote jobs only
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'jobs:job_list' %}" class="btn btn-outline-secondary me-md-2">
+                            <i class="fas fa-times me-1"></i>Clear
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search me-1"></i>Search Jobs
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
